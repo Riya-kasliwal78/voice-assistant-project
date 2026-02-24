@@ -4,7 +4,7 @@
     "name": "Milk",
     "price": 60,
     "unit": "litre",
-    "stock": 20
+    "stock": 23
   },
   {
     "id": "almond-milk",

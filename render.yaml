@@ -1,6 +1,7 @@
-# Render Blueprint - Deploys the backend API + admin panel
+# Render Blueprint - Deploys frontend (static) and backend (API + admin)
 # Docs: https://render.com/docs/blueprint-spec
 services:
+  # Backend API + admin dashboard
   - type: web
     name: voice-assistant-backend
     runtime: node
@@ -10,3 +11,11 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+
+  # Frontend React app (Vite build in dist/)
+  - type: web
+    name: voice-assistant-frontend
+    runtime: static
+    rootDir: .
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist

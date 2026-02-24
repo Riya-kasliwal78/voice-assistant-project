@@ -1,4 +1,4 @@
-# Voice Command Shopping Assistant
+﻿# Voice Command Shopping Assistant
 
 A voice-based shopping list manager with smart suggestions. Add, remove, and search items using voice commands.
 
@@ -39,9 +39,9 @@ A voice-based shopping list manager with smart suggestions. Add, remove, and sea
 3. **Optional: LLM (OpenAI or Gemini) for smart parsing**
 
    Copy `.env.example` to `.env` (create `.env` in project root). Add one of:
-   - **OpenAI**: Get key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys) → `VITE_OPENAI_API_KEY=sk-...`
-   - **Gemini (free)**: Get key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → `VITE_GEMINI_API_KEY=...`
-   App works without LLM—regex handles "2 bananas", "3 apple", etc. LLM improves complex phrases and multilingual input.
+   - **OpenAI**: Get key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys) â†’ `VITE_OPENAI_API_KEY=sk-...`
+   - **Gemini (free)**: Get key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) â†’ `VITE_GEMINI_API_KEY=...`
+   App works without LLMâ€”regex handles "2 bananas", "3 apple", etc. LLM improves complex phrases and multilingual input.
 
 4. **Optional: Firebase**
 
@@ -65,23 +65,16 @@ A voice-based shopping list manager with smart suggestions. Add, remove, and sea
 
 ## Build & Deploy
 
-### Deploy frontend (Vercel)
+### Deploy on Firebase (frontend + backend)
 
-1. Go to [vercel.com](https://vercel.com) → **Add New** → **Project**
-2. Import `Riya-kasliwal78/voice-assistant-project`
-3. Leave defaults (Build: `npm run build`, Output: `dist`)
-4. Add env vars if using LLM: `VITE_OPENAI_API_KEY`, `VITE_GEMINI_API_KEY`
-5. **Deploy** → You’ll get a URL like `voice-assistant-project.vercel.app`
+1. Install Firebase CLI: `npm install -g firebase-tools`
+2. Login: `firebase login`
+3. Edit `.firebaserc` - replace `your-firebase-project-id` with your project ID
+4. Enable Firestore in Firebase Console
+5. Run `cd functions && npm install && cd ..` then `npm run deploy`
 
-### Deploy backend (Render)
+**URLs:** App: `https://YOUR_PROJECT_ID.web.app` | Admin: `https://YOUR_PROJECT_ID.web.app/admin.html`
 
-1. Go to [render.com](https://render.com) → **New** → **Blueprint**
-2. Connect GitHub and select this repo
-3. Render will detect `render.yaml` → **Apply**
-4. Wait for deploy → Backend URL: `https://voice-assistant-backend.onrender.com`
-5. **Admin panel:** `https://voice-assistant-backend.onrender.com/admin`
-
-> **Note:** Render free tier has ephemeral storage. `inventory.json` resets on restart. For production, use a database.
 
 ### Local build
 
