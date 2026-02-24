@@ -65,8 +65,26 @@ A voice-based shopping list manager with smart suggestions. Add, remove, and sea
 
 ## Build & Deploy
 
+### Deploy frontend (Vercel)
+
+1. Go to [vercel.com](https://vercel.com) → **Add New** → **Project**
+2. Import `Riya-kasliwal78/voice-assistant-project`
+3. Leave defaults (Build: `npm run build`, Output: `dist`)
+4. Add env vars if using LLM: `VITE_OPENAI_API_KEY`, `VITE_GEMINI_API_KEY`
+5. **Deploy** → You’ll get a URL like `voice-assistant-project.vercel.app`
+
+### Deploy backend (Render)
+
+1. Go to [render.com](https://render.com) → **New** → **Blueprint**
+2. Connect GitHub and select this repo
+3. Render will detect `render.yaml` → **Apply**
+4. Wait for deploy → Backend URL: `https://voice-assistant-backend.onrender.com`
+5. **Admin panel:** `https://voice-assistant-backend.onrender.com/admin`
+
+> **Note:** Render free tier has ephemeral storage. `inventory.json` resets on restart. For production, use a database.
+
+### Local build
+
 ```bash
 npm run build
 ```
-
-Deploy the `dist` folder to Vercel, Netlify, or Firebase Hosting.

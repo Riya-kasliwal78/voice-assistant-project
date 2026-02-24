@@ -1,0 +1,12 @@
+# Render Blueprint - Deploys the backend API + admin panel
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: voice-assistant-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
