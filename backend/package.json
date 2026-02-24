@@ -1,0 +1,17 @@
+{
+  "name": "voice-assistant-backend",
+  "version": "1.0.0",
+  "description": "Simple inventory backend for Voice Shopping Assistant",
+  "main": "index.cjs",
+  "scripts": {
+    "start": "node index.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}

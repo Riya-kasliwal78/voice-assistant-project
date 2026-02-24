@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inventory Admin - Voice Shopping</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0f172a;
+        color: #e5e7eb;
+        margin: 0;
+        padding: 1.5rem;
+      }
+      h1 {
+        margin-top: 0;
+        margin-bottom: 0.25rem;
+      }
+      .subtitle {
+        margin-top: 0;
+        margin-bottom: 1.25rem;
+        color: #9ca3af;
+        font-size: 0.9rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #111827;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+      th, td {
+        padding: 0.5rem 0.75rem;
+        border-bottom: 1px solid #1f2937;
+        font-size: 0.9rem;
+      }
+      th {
+        text-align: left;
+        background: #111827;
+        color: #9ca3af;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      input[type="number"] {
+        width: 5rem;
+        padding: 0.25rem 0.4rem;
+        background: #020617;
+        border: 1px solid #374151;
+        border-radius: 0.25rem;
+        color: inherit;
+      }
+      button {
+        padding: 0.3rem 0.7rem;
+        border-radius: 0.25rem;
+        border: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      .btn-save {
+        background: #22c55e;
+        color: #022c22;
+      }
+      .btn-save:hover {
+        filter: brightness(1.1);
+      }
+      .status {
+        margin-top: 0.75rem;
+        font-size: 0.85rem;
+      }
+      .status.ok {
+        color: #22c55e;
+      }
+      .status.error {
+        color: #f97316;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.15rem 0.4rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        background: #1f2937;
+        color: #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Inventory Admin</h1>
+    <p class="subtitle">
+      Update stock levels for products. This controls what customers can buy in the Voice Shopping app.
+    </p>
+    <div id="status" class="status"></div>
+    <table id="products-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Unit</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      const statusEl = document.getElementById('status');
+      const tbody = document.querySelector('#products-table tbody');
+
+      function setStatus(message, type = 'ok') {
+        statusEl.textContent = message;
+        statusEl.className = 'status ' + type;
+      }
+
+      async function loadProducts() {
+        try {
+          setStatus('Loading products...', 'ok');
+          const res = await fetch('/api/products');
+          const data = await res.json();
+          const items = data.items || [];
+          tbody.innerHTML = '';
+          items.forEach((p) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><span class="badge">${p.id}</span></td>
+              <td>${p.name}</td>
+              <td>₹${p.price}</td>
+              <td>${p.unit}</td>
+              <td>
+                <input type="number" min="0" value="${p.stock}" data-id="${p.id}" />
+              </td>
+              <td>
+                <button class="btn-save" data-id="${p.id}">Save</button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+          setStatus('Loaded ' + items.length + ' products.', 'ok');
+        } catch (err) {
+          console.error(err);
+          setStatus('Failed to load products.', 'error');
+        }
+      }
+
+      async function updateStock(id, stock) {
+        try {
+          const res = await fetch('/api/admin/products/' + encodeURIComponent(id) + '/stock', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ stock }),
+          });
+          const data = await res.json();
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || 'Update failed');
+          }
+          setStatus('Updated stock for ' + id + ' to ' + stock + '.', 'ok');
+        } catch (err) {
+          console.error(err);
+          setStatus('Error updating ' + id + ': ' + err.message, 'error');
+        }
+      }
+
+      tbody.addEventListener('click', (e) => {
+        if (e.target.matches('.btn-save')) {
+          const id = e.target.getAttribute('data-id');
+          const input = tbody.querySelector('input[data-id="' + id + '"]');
+          const value = parseInt(input.value, 10);
+          const stock = Number.isFinite(value) && value >= 0 ? value : 0;
+          input.value = stock;
+          updateStock(id, stock);
+        }
+      });
+
+      loadProducts();
+    </script>
+  </body>
+  </html>
+

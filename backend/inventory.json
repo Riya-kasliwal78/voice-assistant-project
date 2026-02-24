@@ -1,0 +1,65 @@
+[
+  {
+    "id": "milk",
+    "name": "Milk",
+    "price": 60,
+    "unit": "litre",
+    "stock": 20
+  },
+  {
+    "id": "almond-milk",
+    "name": "Almond Milk",
+    "price": 120,
+    "unit": "litre",
+    "stock": 10
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "price": 60,
+    "unit": "dozen",
+    "stock": 30
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "price": 180,
+    "unit": "kg",
+    "stock": 15
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "price": 40,
+    "unit": "loaf",
+    "stock": 25
+  },
+  {
+    "id": "eggs",
+    "name": "Eggs",
+    "price": 72,
+    "unit": "dozen",
+    "stock": 12
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "price": 80,
+    "unit": "kg",
+    "stock": 40
+  },
+  {
+    "id": "salt",
+    "name": "Salt",
+    "price": 25,
+    "unit": "kg",
+    "stock": 50
+  },
+  {
+    "id": "water",
+    "name": "Water",
+    "price": 40,
+    "unit": "1L",
+    "stock": 100
+  }
+]
