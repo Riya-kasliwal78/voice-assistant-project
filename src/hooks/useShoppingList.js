@@ -1,10 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
-import { db } from '../lib/firebase';
 import { getCategory } from '../lib/categories';
 import { toCanonicalItemName } from '../lib/itemsDatabase';
 import { getSubstitutes } from '../lib/substitutes';
 import { getSeasonalSuggestions, SALE_ITEMS } from '../lib/seasonal';
-import { collection, addDoc } from 'firebase/firestore';
 
 const STORAGE_KEY = 'voice-shopping-list';
 const HISTORY_KEY = 'voice-shopping-history';
@@ -41,7 +39,6 @@ function addToHistory(itemName) {
 export function useShoppingList() {
   const [items, setItems] = useState(loadFromStorage);
   const [loading, setLoading] = useState(false);
-  const [useFirebase, setUseFirebase] = useState(!!db);
 
   useEffect(() => {
     saveToStorage(items);
@@ -77,17 +74,9 @@ export function useShoppingList() {
 
       addToHistory(itemName);
 
-      if (useFirebase && db) {
-        try {
-          await addDoc(collection(db, 'items'), newItem);
-        } catch (e) {
-          console.warn('Firebase sync failed:', e);
-        }
-      }
-
       return { success: true, item: newItem };
     },
-    [useFirebase]
+    []
   );
 
   const removeItem = useCallback((idOrName) => {

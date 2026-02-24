@@ -1,4 +1,4 @@
-﻿# Voice Command Shopping Assistant
+# Voice Command Shopping Assistant
 
 A voice-based shopping list manager with smart suggestions. Add, remove, and search items using voice commands.
 
@@ -15,8 +15,8 @@ A voice-based shopping list manager with smart suggestions. Add, remove, and sea
 
 - **Frontend**: React 18 + Vite
 - **Voice**: Web Speech API (built-in, no API key)
-- **Storage**: localStorage (Firebase Firestore optional)
-- **Hosting**: Vercel / Netlify / Firebase Hosting
+- **Storage**: localStorage
+- **Hosting**: Render / Vercel / Netlify
 
 ## Setup
 
@@ -39,22 +39,9 @@ A voice-based shopping list manager with smart suggestions. Add, remove, and sea
 3. **Optional: LLM (OpenAI or Gemini) for smart parsing**
 
    Copy `.env.example` to `.env` (create `.env` in project root). Add one of:
-   - **OpenAI**: Get key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys) â†’ `VITE_OPENAI_API_KEY=sk-...`
-   - **Gemini (free)**: Get key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) â†’ `VITE_GEMINI_API_KEY=...`
-   App works without LLMâ€”regex handles "2 bananas", "3 apple", etc. LLM improves complex phrases and multilingual input.
-
-4. **Optional: Firebase**
-
-   Create a project at [Firebase Console](https://console.firebase.google.com/), enable Firestore, and add to `.env`:
-
-   ```
-   VITE_FIREBASE_API_KEY=...
-   VITE_FIREBASE_AUTH_DOMAIN=...
-   VITE_FIREBASE_PROJECT_ID=...
-   VITE_FIREBASE_STORAGE_BUCKET=...
-   VITE_FIREBASE_MESSAGING_SENDER_ID=...
-   VITE_FIREBASE_APP_ID=...
-   ```
+   - **OpenAI**: Get key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys) → `VITE_OPENAI_API_KEY=sk-...`
+   - **Gemini (free)**: Get key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → `VITE_GEMINI_API_KEY=...`
+   App works without LLM—regex handles "2 bananas", "3 apple", etc. LLM improves complex phrases and multilingual input.
 
 ## Voice Commands
 
@@ -65,16 +52,16 @@ A voice-based shopping list manager with smart suggestions. Add, remove, and sea
 
 ## Build & Deploy
 
-### Deploy on Firebase (frontend + backend)
+### Deploy on Render (frontend + backend)
 
-1. Install Firebase CLI: `npm install -g firebase-tools`
-2. Login: `firebase login`
-3. Edit `.firebaserc` - replace `your-firebase-project-id` with your project ID
-4. Enable Firestore in Firebase Console
-5. Run `cd functions && npm install && cd ..` then `npm run deploy`
+Render uses `render.yaml` to create both services:
 
-**URLs:** App: `https://YOUR_PROJECT_ID.web.app` | Admin: `https://YOUR_PROJECT_ID.web.app/admin.html`
-
+1. Push this repo to GitHub.
+2. Go to [Render](https://render.com) → **New** → **Blueprint**.
+3. Select this repo; Render will detect:
+   - `voice-assistant-backend` (Node web service from `backend`)
+   - `voice-assistant-frontend` (static site from Vite `dist/`)
+4. Click **Apply** to deploy both.
 
 ### Local build
 
